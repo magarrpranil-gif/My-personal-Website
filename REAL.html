@@ -1,0 +1,209 @@
+<!-- Layout: left-aligned single column, narrow reading width, sections divided by quiet spacing and one thin rule.
+   Single light look by choice: cream paper, ink text, one deep green accent. */ -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pranil Magarr</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <style>
+
+    :root {
+      --cream: #f7f1e3;
+      --cream-deep: #efe6d0;
+      --paper: #fcf8ee;
+      --ink: #2b2a26;
+      --ink-soft: #6a665a;
+      --line: #ddd2b8;
+      --accent: #3f5f4a;
+      --accent-soft: #e3e8d6;
+      --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      padding-block: 0;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    header.top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: baseline; padding-block: 28px; }
+    .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.92rem; }
+    nav a { color: var(--ink-soft); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+
+    .hero { padding-block: 56px 64px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 18px; }
+    h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 22px; text-wrap: balance; }
+    .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 56ch; margin: 0 0 30px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid var(--accent); }
+    .btn.primary { background: var(--accent); color: var(--paper); }
+    .btn.primary:hover { background: #33503d; }
+    .btn.ghost { color: var(--accent); background: transparent; }
+    .btn.ghost:hover { background: var(--accent-soft); }
+
+    section { padding-block: 56px; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+    h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; letter-spacing: -0.02em; margin: 0 0 20px; }
+    p { margin: 0 0 16px; max-width: 62ch; }
+
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 28px; }
+    .fact { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+    .fact span { display: block; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+    .fact b { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+
+    .skillgroup { margin-bottom: 26px; }
+    .skillgroup h3 { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin: 0 0 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .chips li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 15px; font-size: 0.93rem; }
+    .chips.now li { background: var(--accent-soft); border-color: #cdd6bb; font-weight: 500; }
+
+    .projects { display: grid; gap: 16px; }
+    .project { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; min-width: 0; }
+    .project h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin: 0 0 6px; }
+    .project p { margin: 0 0 12px; color: var(--ink-soft); }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 9px; margin-right: 6px; }
+
+    .subjects { columns: 2 220px; column-gap: 28px; padding: 0; margin: 0; list-style: none; }
+    .subjects li { padding: 7px 0; border-bottom: 1px dashed var(--line); break-inside: avoid; }
+
+    .contact dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 22px; margin: 0; }
+    .contact dt { color: var(--ink-soft); }
+    .contact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+    footer { padding-block: 32px 40px; color: var(--ink-soft); font-size: 0.88rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 520px) {
+      .hero { padding-block: 36px 48px; }
+      section { padding-block: 44px; }
+      .project { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .btn, nav a { transition: background-color 0.15s, color 0.15s; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Pranil Magarr</div>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#studies">Studies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">BIT student · Nepal</p>
+      <h1>"I don't just use AI. I understand what's under the hood."</h1>
+      <p class="lede">Hello Everyone! My name is Pranil Magar and I study Information Technology at Texas College and practise every day: HTML and CSS for pages, Python for logic, and video editing. I am aiming at AI automation, where tech meets business.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am from Nepal and currently studying for a Bachelor of Information Technology (BIT) at Texas College. Before that I studied biology in +2, so I came to IT from a different direction, and I am building my foundations carefully, in small steps.</p>
+      <p>I am most interested in business, sales and AI automation, and in skills that stay useful as AI changes how work gets done. My plan is to earn while I study, grow into international work, and eventually run my own web and automation services.</p>
+      <div class="facts">
+        <div class="fact"><span>Based in</span><b>Nepal</b></div>
+        <div class="fact"><span>Studying</span><b>BIT, Texas College</b></div>
+        <div class="fact"><span>Learning now</span><b>HTML, CSS, Python</b></div>
+        <div class="fact"><span>Interested in</span><b>AI automation</b></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skillgroup">
+        <h3>Working with</h3>
+        <ul class="chips now">
+          <li>HTML</li><li>CSS</li><li>Python</li><li>Java</li><li>VFX</li><li>Video editing</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <h3>Learning next</h3>
+        <ul class="chips">
+          <li>SQL</li><li>Git</li><li>APIs</li><li>JavaScript</li><li>AI APIs</li><li>Workflow automation</li>
+        </ul>
+      </div>
+      <div class="skillgroup">
+        <h3>Business side</h3>
+        <ul class="chips">
+          <li>Sales</li><li>Spreadsheets</li><li>Problem solving</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>This portfolio</h3>
+          <p>My personal portfolio page, Written by AI, Managed by me.</p>
+          <span class="tag">HTML</span><span class="tag">CSS</span>
+        </article>
+        <article class="project">
+          <h3>Faceless short-form videos</h3>
+          <p>Short narrated vertical videos (9:16) for TikTok, Instagram, Facebook and YouTube Shorts, edited in CapCut and Adobe premiere. A way to learn editing, storytelling and what actually works on each platform.</p>
+          <span class="tag">Video editing</span><span class="tag">CapCut</span>
+        </article>
+        <article class="project">
+          <h3>Web services for local businesses</h3>
+          <p>In progress. I am building the skills first, then plan to offer simple websites to small businesses in Nepal.</p>
+          <span class="tag">Planning</span><span class="tag">Web</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="studies">
+      <h2>What I study</h2>
+      <p>Current BIT semester subjects:</p>
+      <ul class="subjects">
+        <li>Database Management System</li>
+        <li>Data Structure &amp; Algorithm</li>
+        <li>Linux Administration</li>
+        <li>Digital Electronics and Logic Design</li>
+        <li>Industrial Management</li>
+        <li>Web Technology</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p>Open to entry-level opportunities, internships and small web projects.</p>
+      <dl>
+        <dt>Email</dt><dd>magarrpranil@gmail.com</dd>
+        <dt>Location</dt><dd>Kathmandu, Nepal</dd>
+        <dt>GitHub</dt><dd>github.com/magarrpranil-gif</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>© 2026 Pranil Magarr || Aspiring Developer</footer>
+</div>
+</body>
+</html>
